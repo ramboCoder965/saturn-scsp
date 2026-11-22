@@ -1,0 +1,58 @@
+--- accepted/slot_voice.hpp
++++ native/slot_voice.hpp
+@@ -17,6 +17,13 @@
+     std::int32_t sample = 0; // Interpolated PCM before TL/output attenuation.
+     std::int32_t attenuated = 0;
+ };
++// Native envelope/driver controls. Defaults reproduce the frozen component.
++struct FrameControls {
++    std::array<unsigned, 32> envelope{}; // 10-bit attenuation units
++    std::array<bool, 32> sound_direct{};
++    std::array<unsigned, 32> lfo_gain64{}; // native mod-wheel policy, 0..64
++    FrameControls() { lfo_gain64.fill(64); }
++};
+ struct Frame { std::int16_t left = 0, right = 0; };
+ // Research component: FM/loop escape details remain provisional; envelopes pending.
+ // RAM outside the supplied span is explicitly zero, not inferred from references.
+@@ -33,6 +40,7 @@
+     void advance_noise(std::uint64_t ticks);
+     std::uint32_t noise_state() const { return noise_state_; }
+     Frame step();
++    Frame step(const FrameControls& controls);
+     static unsigned lfo_period(unsigned frequency);
+ private:
+     std::vector<std::uint8_t> ram_;
+--- accepted/slot_voice.cpp
++++ native/slot_voice.cpp
+@@ -106,7 +106,8 @@
+     if (pcm8) return (v >= 128 ? v - 256 : v) * 256;
+     return v >= 32768 ? v - 65536 : v;
+ }
+-Frame SlotVoice::step() {
++Frame SlotVoice::step() { return step(FrameControls{}); }
++Frame SlotVoice::step(const FrameControls& controls) {
+     std::int64_t left = 0, right = 0;
+     for (unsigned id = 0; id < slots.size(); ++id) {
+         auto& s = slots[id]; const auto& r = s.regs;
+@@ -182,8 +183,9 @@
+         unsigned alfo = 0;
+         const unsigned depth = r[9] & 7;
+         if (depth) alfo = unsigned(amplitude_wave(s.lfo_counter, (r[9] >> 3) & 3, noise) * 2) >> (7 - depth);
+-        const unsigned v = std::min(1023u, 4 * (r[6] & 255u) + alfo);
+-        s.attenuated = attenuation(s.sample, v);
++        alfo = alfo * std::min(controls.lfo_gain64[id], 64u) / 64u;
++        const unsigned v = std::min(1023u, 4 * (r[6] & 255u) + alfo + std::min(controls.envelope[id], 1023u));
++        s.attenuated = controls.sound_direct[id] ? s.sample : attenuation(s.sample, v);
+         enqueue_stack(s.attenuated);
+         unsigned disdl = r[11] >> 13, pan = (r[11] >> 8) & 31;
+         if (disdl) {
+@@ -198,7 +200,8 @@
+         if (pitch_depth) {
+             // The frame trace distinguishes the counter before this tick's
+             // clock from the updated counter consumed by amplitude modulation.
+-            const auto modulation = shr(pitch_wave(pitch_counter, (r[9] >> 8) & 3, pitch_noise), 7 - pitch_depth);
++            const auto raw_modulation = shr(pitch_wave(pitch_counter, (r[9] >> 8) & 3, pitch_noise), 7 - pitch_depth);
++            const auto modulation = shr(raw_modulation * std::min(controls.lfo_gain64[id], 64u), 6);
+             // Waveform inversions at several pitches distinguish a separate
+             // modulation product from multiplication by a combined gain:
+             // discard four mantissa bits before the signed Q6 product.

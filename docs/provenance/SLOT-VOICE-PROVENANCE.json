@@ -1,0 +1,21 @@
+{
+  "source_commit": "fc77fbbef5532dcc0a1c7ad4b052632a6f141a36",
+  "license": "MIT",
+  "upstream_sha256": {
+    "slot_voice.cpp": "b9e0643c63181dbd178ecfd444df32857f609375f2422c3c41751de8c5887cc6",
+    "slot_voice.hpp": "527ace4167b9d4fb4646ed9db7aa45d0b0d93cd32ef98d5b5433475ae83a11bc",
+    "render.cpp": "ead431e93c8bb60733ca35f7f92a2392451195472b3cde12505a0ab8a2f316b4",
+    "tests/state_contract.cpp": "b38bad459ac57683fe3f6d1da990bcd04c9581cc674e1800f64fa3e3344dad6e",
+    "LICENSE": "efb162aa3978b22f9326523d1c1e2fa7c287e9eb20dc8f712ee1c801036d34be"
+  },
+  "native_extension": "Explicit envelope attenuation, sound-direct bypass and native mod-wheel gain inputs. Default inputs preserve the frozen measured behavior. Integration acceptance remains separate.",
+  "native_files_sha256": {
+    "ACCEPTANCE.md": "fe21ab71384a18fac6133afe0cefc3ace1a3c55f2dc93cc5e540f474c2ad56c3",
+    "LICENSE": "efb162aa3978b22f9326523d1c1e2fa7c287e9eb20dc8f712ee1c801036d34be",
+    "NATIVE-CONTROLS.patch": "51d9d854a9dea983748ead057db66aa22df64a13bcf7fb6d39089dceb0d002b1",
+    "render.cpp": "ead431e93c8bb60733ca35f7f92a2392451195472b3cde12505a0ab8a2f316b4",
+    "slot_voice.cpp": "71901c342159ccad37f41ab37de10bc5a96674a4055fcb73547ba2b944f63d5a",
+    "slot_voice.hpp": "20d696d66981ceeef7e12adec40c3d8bcccc391c8dc6db2152ff09f5de2c721d",
+    "tests/state_contract.cpp": "b38bad459ac57683fe3f6d1da990bcd04c9581cc674e1800f64fa3e3344dad6e"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source": "Independent DELAY research component",
+  "source_commit": "05ea0cc45530885d9ebf29d6cc1aa9c7f40753c4",
+  "license": "MIT",
+  "review_manifest_sha256": "1d3c6df86f0c9044c0aba1be92bb50494f7375fed1adad5d5a38979f59558d71",
+  "files_sha256": {
+    "delay_arithmetic.hpp": "b50f8c0cbbbe81ba6ce62286dd4eef0214bbe3268fa683f4e2d8cae39d0284f8",
+    "delay_executor.hpp": "035cc2e65686908f2a8dad8809d4c508a751e69bed733292092c82a358b7480b",
+    "delay_parameters.hpp": "c82f4f683a16c0f87c0e7e206d3394df003bbdd93d7115508eb2cc9fa47bb172",
+    "delay_resource.hpp": "2f59f6e91be57a5405081fe4c4136a5b7e71b782c532682bc6eae53104c58751"
+  },
+  "scope": "Frozen original-DELAY reference profile; no hardware or arbitrary-program acceptance.",
+  "modifications": "None. Native conversion, initialization and memory ownership live in audio/scsp_dsp.*.",
+  "preserved_files_sha256": {
+    "EXECUTOR-REVIEW.md": "17eb49af7e87dd29418c6aa04668408686112cb6d96ff4d6bc660a2b46717981",
+    "EXECUTOR.md": "baba42b3115a04f9f26450302cad863c5c95b3118af4ea3dde846953d220d956",
+    "LICENSE": "aec59da4f8220ef56000cb1e1933fe846e26c29bf5aa683277ac8f1ffe119993",
+    "delay_arithmetic.hpp": "b50f8c0cbbbe81ba6ce62286dd4eef0214bbe3268fa683f4e2d8cae39d0284f8",
+    "delay_executor.hpp": "035cc2e65686908f2a8dad8809d4c508a751e69bed733292092c82a358b7480b",
+    "delay_parameters.hpp": "c82f4f683a16c0f87c0e7e206d3394df003bbdd93d7115508eb2cc9fa47bb172",
+    "delay_resource.hpp": "2f59f6e91be57a5405081fe4c4136a5b7e71b782c532682bc6eae53104c58751",
+    "tests/arithmetic_test.cpp": "71c01ccdd90839258a0b7dff943e50ffe8b93a0d776a21d7bd566521c4411079",
+    "tests/executor_test.cpp": "6b0a7b3c88fda74ebeb55b9b6cca159076ed3d5521a87f1a2ebc37df2a518254",
+    "tests/parameters_test.cpp": "e80b041d1957ccc4e8c429fd4cca9c8cb6f2be3e93a0928cbefc0eb7c93ac756",
+    "tests/resource_test.cpp": "796718c46e58a206e1c3b8b6835073a822a85f837ed929cde58d503a38f982a4"
+  },
+  "replay_adapter": {
+    "source": "tools/replay_executor.cpp at source_commit",
+    "changes": "Full-frame execution routed through ScspDsp with persistent actual state and owned RAM; direct-step fixtures use unchanged vendored library."
+  }
+}
